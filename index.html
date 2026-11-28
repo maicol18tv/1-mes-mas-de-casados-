@@ -257,7 +257,7 @@
         </div>
     </section>
 
-    <!-- GALERÍA MULTIMEDIA -->
+    <!-- GALERÍA MULTIMEDIA CON TEXTOS PERSONALIZADOS A LAS FOTOS Y VIDEOS -->
     <section id="galeria" class="relative z-10 max-w-6xl mx-auto px-4 mb-24">
         <div class="text-center mb-12">
             <span class="text-gold-400 text-xs uppercase tracking-widest font-semibold">Álbum de Nuestra Boda</span>
@@ -265,7 +265,7 @@
                 Nuestros Momentos Inolvidables
             </h2>
             <p class="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto">
-                Las 6 fotografías y 3 videos de nuestro gran día en el altar junto al Cartel Latinos.
+                Las fotografías y videos de nuestra ceremonia en el altar junto al Cartel Latinos.
             </p>
         </div>
 
@@ -276,7 +276,7 @@
                 <span>Fotografías de la Ceremonia (6)</span>
             </h3>
             <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Se generan automáticamente desde los archivos del repositorio -->
+                <!-- Se generan automáticamente con textos basados en tus imágenes reales -->
             </div>
         </div>
 
@@ -287,7 +287,7 @@
                 <span>Videos del Gran Día (3)</span>
             </h3>
             <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Se generan automáticamente desde los archivos del repositorio -->
+                <!-- Se generan automáticamente -->
             </div>
         </div>
     </section>
@@ -311,7 +311,7 @@
                 </button>
             </div>
             <div id="lightbox-content" class="p-4 flex items-center justify-center bg-black min-h-[300px] max-h-[75vh]">
-                <!-- Contenido dinámico (img o video) -->
+                <!-- Contenido dinámico -->
             </div>
             <div class="px-5 py-3 bg-night-950 text-slate-300 text-xs sm:text-sm flex items-center justify-between">
                 <span id="lightbox-caption">26 de Septiembre de 2026 • OneState RP</span>
@@ -326,70 +326,70 @@
 
     <script>
         // ==========================================
-        // 1. DATOS DE LAS 6 FOTOS Y 3 VIDEOS DE GITHUB
+        // 1. DATOS Y TEXTOS PERSONALIZADOS SEGÚN TUS FOTOS Y VIDEOS
         // ==========================================
         const fotosData = [
             {
                 id: 'foto-1',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM.jpeg',
-                titulo: 'Tomados de la Mano en el Altar',
-                descripcion: 'El momento exacto en que nos miramos a los ojos frente a nuestra familia del Cartel Latinos.'
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (1).jpeg',
+                titulo: 'Acompañados por el Cartel Latinos',
+                descripcion: 'Yessica Latinaa, Maicol Latino, Romina Latina y Javi Espinoza posando juntos frente al altar decorado.'
             },
             {
                 id: 'foto-2',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (1).jpeg',
-                titulo: 'Nuestro Primer Abrazo de Esposos',
-                descripcion: 'Sellando nuestro amor bajo el sol de OneState rodeados de quienes nos respaldan.'
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (2).jpeg',
+                titulo: 'Nuestro Primer Beso de Esposos',
+                descripcion: 'El tierno beso en el altar mientras Yessica y Javi nos acompañan como testigos de nuestra unión.'
             },
             {
                 id: 'foto-3',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (2).jpeg',
-                titulo: 'Promesas Frente al Altar',
-                descripcion: 'Uniendo nuestras vidas para siempre el 26 de septiembre de 2026.'
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (3).jpeg',
+                titulo: 'Frente a Frente en el Altar',
+                descripcion: 'Mirándonos a los ojos bajo el arco floral, listos para sellar nuestro compromiso para siempre.'
             },
             {
                 id: 'foto-4',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (3).jpeg',
-                titulo: 'Noche Mágica en el Altar',
-                descripcion: 'Bajo las estrellas junto a Yessica Latinaa y Javi Espinoza celebrando nuestra unión.'
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (4).jpeg',
+                titulo: 'Tomados de la Mano',
+                descripcion: 'Un momento íntimo y especial rodeados por todos nuestros amigos y compañeros de la ciudad.'
             },
             {
                 id: 'foto-5',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (4).jpeg',
-                titulo: 'Miradas Cómplices',
-                descripcion: 'Incluso al caer la noche, nuestro amor seguía iluminando todo el lugar.'
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (5).jpeg',
+                titulo: 'Celebrando Nuestra Boda',
+                descripcion: 'La vista completa de la ceremonia desde las escalinatas, con el ambiente nocturno de OneState.'
             },
             {
                 id: 'foto-6',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (5).jpeg',
-                titulo: 'El Beso Bajo las Estrellas',
-                descripcion: 'El cierre perfecto para una boda inolvidable junto al Cartel Latinos.'
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM.jpeg',
+                titulo: 'Nuestra Invitación Oficial',
+                descripcion: 'El póster y recuerdo conmemorativo de nuestra boda celebrada el 26 de septiembre de 2026.'
             }
         ];
 
         const videosData = [
             {
                 id: 'video-1',
-                filename: 'WhatsApp Video 2026-11-27 at 8.58.35 PM.mp4',
-                titulo: 'La Ceremonia y los Votos',
-                descripcion: 'El momento más especial en el altar rodeados de todo el Cartel Latinos.'
+                filename: 'video_1.mp4',
+                titulo: 'La Ceremonia y los Votos en Vivo',
+                descripcion: 'El video completo de nuestro paso por el altar con la familia del Cartel Latinos.'
             },
             {
                 id: 'video-2',
-                filename: 'WhatsApp Video 2026-11-27 at 9.00.35 PM.mp4',
-                titulo: 'Baile de Celebración Nocturna',
-                descripcion: 'Festejando nuestra boda de noche con los mejores pasos en el altar.'
+                filename: 'video_2.mp4',
+                titulo: 'Momentos Especiales de la Boda',
+                descripcion: 'Instantes únicos capturados en video durante la celebración de nuestra unión.'
             },
             {
                 id: 'video-3',
-                filename: 'WhatsApp Video 2026-11-27 at 9.00.40 PM.mp4',
-                titulo: 'Salva de Honor del Cartel Latinos',
-                descripcion: 'Nuestra gente celebrando nuestra boda con disparos al cielo.'
+                filename: 'video_3.mp4',
+                titulo: 'Festejo y Recuerdos en la Ciudad',
+                descripcion: 'La alegría de compartir este día tan importante con quienes más apreciamos en OneState.'
             }
         ];
 
         // ==========================================
-        // 2. RENDERIZADO DIRECTO DE GALERÍA
+        // 2. RENDERIZADO DE GALERÍA
         // ==========================================
         function renderizarGaleria() {
             const photosGrid = document.getElementById('photos-grid');
@@ -401,7 +401,6 @@
                     <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                         <div class="relative aspect-video bg-night-950 overflow-hidden cursor-pointer" onclick="abrirLightbox('image', '${encodedSrc}', '${foto.titulo}', '${foto.descripcion}')">
                             <img 
-                                id="img-${foto.id}"
                                 src="${encodedSrc}" 
                                 alt="${foto.titulo}" 
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -429,7 +428,6 @@
                     <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                         <div class="relative aspect-video bg-night-950 overflow-hidden">
                             <video 
-                                id="vid-${video.id}"
                                 src="${encodedSrc}" 
                                 controls 
                                 playsinline
@@ -472,7 +470,7 @@
         function cerrarLightbox() {
             const modal = document.getElementById('lightbox-modal');
             const content = document.getElementById('lightbox-content');
-            content.innerHTML = ''; // Detiene reproducción de video si había uno
+            content.innerHTML = '';
             modal.classList.add('hidden');
         }
 
