@@ -1,164 +1,580 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aniversario de Bodas - Romina & Maicol | OneState RP</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #d4af37;
-            --primary-glow: rgba(212, 175, 55, 0.3);
-            --bg-dark: #0a0a0c;
-            --card-bg: rgba(18, 18, 24, 0.85);
-            --text-light: #f3f4f6;
-            --text-muted: #9ca3af;
+    <title>Romina Latina & Maicol Latino | 2 Meses de Casados</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para elegancia romántica y Plus Jakarta Sans para legibilidad -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti para celebración -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            950: '#070B14',
+                            900: '#0D1323',
+                            800: '#161F36',
+                        },
+                        gold: {
+                            300: '#F5E0A3',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#AA8822',
+                        },
+                        rose: {
+                            300: '#F9A8D4',
+                            400: '#F472B6',
+                            500: '#EC4899',
+                        }
+                    }
+                }
+            }
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; overflow-x: hidden; position: relative; }
-        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 60%); z-index: -1; }
-        header { text-align: center; padding: 4rem 1.5rem 2rem; position: relative; }
-        header h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--primary); margin-bottom: 0.5rem; text-shadow: 0 0 20px var(--primary-glow); }
-        .subtitle { font-size: 1.1rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; }
-        .badge { display: inline-block; background: rgba(212, 175, 55, 0.15); color: var(--primary); border: 1px solid var(--primary); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-top: 1rem; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
-        .counter-box { background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 3rem; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .counter-box h2 { font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem; }
-        .time-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 1rem; max-width: 600px; margin: 0 auto; }
-        .time-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1rem; }
-        .time-card span { display: block; font-size: 2rem; font-weight: 700; color: var(--primary); font-family: 'Cinzel', serif; }
-        .time-card label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
-        .letter-section { background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 16px; padding: 2.5rem; margin-bottom: 3rem; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .letter-section h2 { font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 1rem; text-align: center; }
-        .letter-content { font-size: 1.05rem; line-height: 1.8; color: #e5e7eb; text-align: center; max-width: 800px; margin: 0 auto; font-style: italic; }
-        .section-title { font-family: 'Cinzel', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-        .media-card { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
-        .media-card:hover { transform: translateY(-5px); border-color: var(--primary); }
-        .media-container { width: 100%; height: 260px; background: #000; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .media-container img, .media-container video { width: 100%; height: 100%; object-fit: cover; }
-        .media-info { padding: 1.2rem; }
-        .media-info h3 { font-size: 1.1rem; color: var(--text-light); margin-bottom: 0.4rem; font-weight: 600; }
-        .media-info p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
-        footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    </script>
+
+    <style>
+        body {
+            background-color: #070B14;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Fondo con brillo sutil */
+        .bg-romantic-glow {
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(244, 114, 182, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                #070B14;
+        }
+
+        /* Tarjetas efecto cristal */
+        .glass-card {
+            background: rgba(22, 31, 54, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Texto degradado dorado */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F5E0A3 0%, #D4AF37 50%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animación de corazones/pétalos flotantes */
+        .floating-particle {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Latido suave */
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .animate-heart {
+            animation: pulseHeart 2s infinite ease-in-out;
+        }
     </style>
 </head>
-<body>
+<body class="bg-romantic-glow font-sans antialiased selection:bg-gold-500 selection:text-night-950">
 
-    <header>
-        <h1>Romina Latina & Maicol Latino</h1>
-        <div class="subtitle">Aniversario en OneState RP</div>
-        <div class="badge">❤️ 2 Meses de Casados ❤️</div>
+    <!-- Contenedor de partículas flotantes -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Barra de navegación superior -->
+    <nav class="sticky top-0 z-40 glass-card border-b border-gold-500/20 border-t-0 border-x-0 rounded-none">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-gold-400 text-lg"><i class="fa-solid fa-crown"></i></span>
+                <span class="font-serif font-semibold tracking-wide text-sm sm:text-base text-gold-300">
+                    Cartel Latinos • OneState RP
+                </span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-slate-300">
+                <a href="#contador" class="hover:text-gold-400 transition">Nuestro Tiempo</a>
+                <a href="#carta" class="hover:text-gold-400 transition">Dedicatoria</a>
+                <a href="#galeria" class="hover:text-gold-400 transition">Recuerdos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION / ENCABEZADO PRINCIPAL -->
+    <header class="relative z-10 max-w-5xl mx-auto px-4 pt-12 pb-16 sm:pt-20 sm:pb-24 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium mb-6 shadow-lg">
+            <i class="fa-solid fa-rings-wedding text-gold-400"></i>
+            <span>26 de Septiembre de 2026 • Edición Especial 2do Mes</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-4 leading-tight">
+            <span class="text-white">Romina Latina</span>
+            <span class="block sm:inline text-gold-400 mx-2 font-italic">&amp;</span>
+            <span class="text-white">Maicol Latino</span>
+        </h1>
+
+        <p class="font-serif italic text-2xl sm:text-4xl text-gold-gradient font-semibold mb-6">
+            ¡Felices 2 Meses de Casados!
+        </p>
+
+        <p class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed mb-10">
+            Dos meses desde que dimos el <span class="text-gold-300 font-medium">"Sí, acepto"</span> frente al altar en OneState, rodeados de nuestra gente del <span class="text-rose-300 font-medium">Cartel Latinos</span>, celebrando entre bailes, disparos al cielo y promesas eternas.
+        </p>
+
+        <!-- Botón de Celebración Interactiva -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <button onclick="lanzarCelebracion()" class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-rose-400 text-night-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+                <i class="fa-solid fa-champagne-glasses text-lg group-hover:rotate-12 transition-transform"></i>
+                <span>¡Celebrar Nuestros 2 Meses!</span>
+            </button>
+            <a href="#galeria" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-card text-gold-300 hover:text-white hover:border-gold-400/50 text-sm sm:text-base font-medium transition">
+                <i class="fa-solid fa-photo-film"></i>
+                <span>Ver Fotos y Videos</span>
+            </a>
+        </div>
     </header>
 
-    <div class="container">
-        <!-- Contador de Tiempo -->
-        <div class="counter-box">
-            <h2>Tiempo desde nuestra boda en el Altar</h2>
-            <div class="time-grid" id="counter">
-                <div class="time-card"><span id="days">0</span><label>Días</label></div>
-                <div class="time-card"><span id="hours">0</span><label>Horas</label></div>
-                <div class="time-card"><span id="minutes">0</span><label>Minutos</label></div>
-                <div class="time-card"><span id="seconds">0</span><label>Segundos</label></div>
+    <!-- CONTADOR EN TIEMPO REAL -->
+    <section id="contador" class="relative z-10 max-w-5xl mx-auto px-4 mb-20">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <div class="flex items-center justify-center gap-2 text-rose-400 text-xs sm:text-sm uppercase tracking-widest font-semibold mb-2">
+                <i class="fa-solid fa-heart animate-heart"></i>
+                <span>Historia en Curso • OneState RP</span>
+                <i class="fa-solid fa-heart animate-heart"></i>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+                Tiempo Juntos Como Esposos
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mb-8">
+                Contando cada segundo desde el <strong class="text-gold-300">26 de Septiembre de 2026</strong> (¡2 Meses Oficiales!)
+            </p>
+
+            <!-- Grid del contador -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                <div class="bg-night-900/80 border border-rose-400/30 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
+                    <span id="months-count" class="font-serif text-3xl sm:text-4xl font-bold text-rose-400">2</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Meses</span>
+                </div>
+                <div class="bg-night-900/80 border border-gold-500/25 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
+                    <span id="days-count" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400">62</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Días Totales</span>
+                </div>
+                <div class="bg-night-900/80 border border-gold-500/25 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
+                    <span id="hours-count" class="font-serif text-3xl sm:text-4xl font-bold text-white">00</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Horas</span>
+                </div>
+                <div class="bg-night-900/80 border border-gold-500/25 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
+                    <span id="minutes-count" class="font-serif text-3xl sm:text-4xl font-bold text-white">00</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Minutos</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-night-900/80 border border-gold-500/25 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
+                    <span id="seconds-count" class="font-serif text-3xl sm:text-4xl font-bold text-gold-300">00</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-400 mt-1">Segundos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA / DEDICATORIA ROMÁNTICA -->
+    <section id="carta" class="relative z-10 max-w-4xl mx-auto px-4 mb-24">
+        <div class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+            <!-- Decoración esquinas -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-bl-full pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-32 h-32 bg-rose-500/10 rounded-tr-full pointer-events-none"></div>
+
+            <div class="text-center mb-8">
+                <span class="inline-block p-3 rounded-full bg-rose-500/10 border border-rose-400/30 text-rose-400 mb-3">
+                    <i class="fa-solid fa-envelope-open-text text-xl"></i>
+                </span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+                    Para Mi Esposa, <span class="text-gold-400">Romina Latina</span>
+                </h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="space-y-5 text-slate-200 text-sm sm:text-lg leading-relaxed font-light">
+                <p>
+                    Mi amor, hoy se cumplen <strong class="text-gold-300 font-semibold">dos meses</strong> desde aquel inolvidable <strong class="text-gold-300 font-semibold">26 de septiembre</strong> en que nos paramos frente al altar en OneState y decidimos unir nuestras vidas para siempre.
+                </p>
+                <p>
+                    Todavía recuerdo cada detalle de ese día: verte llegar con ese vestido blanco tan hermosa, rodeados de toda nuestra familia y amigos del <strong class="text-rose-300 font-semibold">Cartel Latinos</strong> que estuvieron ahí respaldándonos, bailando con nosotros y celebrando nuestra unión al estilo de los nuestros. En medio de todo el movimiento y las aventuras de la ciudad, encontrarte a ti ha sido mi mayor victoria.
+                </p>
+                <p>
+                    Estos dos meses a tu lado han sido los mejores. Gracias por ser mi compañera incondicional, mi cómplice en cada ruta, mi apoyo en las buenas y en las difíciles, y la mujer que hace que cada día valga la pena. No importa qué pase en la ciudad o en la vida, mi promesa sigue intacta: cuidarte, respetarte y amarte siempre.
+                </p>
+                <p class="font-serif italic text-gold-300 text-base sm:text-xl pt-2">
+                    "Por estos primeros dos meses y por toda una vida juntos, mi reina."
+                </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-slate-400">Con todo mi amor,</p>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-gold-400 mt-0.5">Tu esposo, Maicol Latino 💍</p>
+                </div>
+                <button onclick="copiarDedicatoria()" id="btn-copiar" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-night-900 hover:bg-night-800 border border-gold-500/30 text-gold-300 text-xs sm:text-sm transition cursor-pointer self-start sm:self-auto">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar dedicatoria</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA MULTIMEDIA -->
+    <section id="galeria" class="relative z-10 max-w-6xl mx-auto px-4 mb-24">
+        <div class="text-center mb-12">
+            <span class="text-gold-400 text-xs uppercase tracking-widest font-semibold">Álbum de Nuestra Boda</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1 mb-3">
+                Nuestros Momentos Inolvidables
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto">
+                Las 6 fotografías y 3 videos de nuestro gran día en el altar junto al Cartel Latinos.
+            </p>
+        </div>
+
+        <!-- SECCIÓN DE FOTOS (6 Tarjetas) -->
+        <div class="mb-14">
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-300 mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-camera-retro text-rose-400"></i>
+                <span>Fotografías de la Ceremonia (6)</span>
+            </h3>
+            <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Se generan automáticamente desde los archivos del repositorio -->
             </div>
         </div>
 
-        <!-- Carta / Dedicatoria -->
-        <div class="letter-section">
-            <h2>Nuestra Historia de Amor</h2>
-            <div class="letter-content">
-                "Mi amor, hoy celebramos nuestros primeros 2 meses desde aquel inolvidable 26 de septiembre de 2026 en el altar, respaldados por nuestra familia del Cartel Latinos. Cada momento a tu lado en OneState RP se ha convertido en mi lugar favorito en el mundo. Gracias por cada risa, cada aventura y por unir tu camino al mío para siempre. Te amo con todo mi corazón."
+        <!-- SECCIÓN DE VIDEOS (3 Tarjetas) -->
+        <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-300 mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-film text-rose-400"></i>
+                <span>Videos del Gran Día (3)</span>
+            </h3>
+            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Se generan automáticamente desde los archivos del repositorio -->
             </div>
         </div>
+    </section>
 
-        <!-- Sección de Fotografías -->
-        <h2 class="section-title">📸 Momentos Inolvidables en el Altar</h2>
-        <div class="gallery-grid">
-            <div class="media-card">
-                <div class="media-container"><img src="WhatsApp Image 2026-11-27 at 8.58.35 PM.jpeg" alt="Boda OneState"></div>
-                <div class="media-info"><h3>Tomados de la Mano</h3><p>El momento exacto frente al altar sellando nuestro pacto.</p></div>
-            </div>
-            <div class="media-card">
-                <div class="media-container"><img src="WhatsApp Image 2026-11-27 at 8.58.35 PM (1).jpeg" alt="Boda OneState"></div>
-                <div class="media-info"><h3>Nuestro Primer Abrazo</h3><p>Celebrando rodeados de nuestros compañeros de Cartel Latinos.</p></div>
-            </div>
-            <div class="media-card">
-                <div class="media-container"><img src="WhatsApp Image 2026-11-27 at 8.58.35 PM (2).jpeg" alt="Boda OneState"></div>
-                <div class="media-info"><h3>Promesas Eternas</h3><p>Uniendo nuestras vidas bajo el sol de la ciudad.</p></div>
-            </div>
-            <div class="media-card">
-                <div class="media-container"><img src="WhatsApp Image 2026-11-27 at 8.58.35 PM (3).jpeg" alt="Boda OneState"></div>
-                <div class="media-info"><h3>Miradas de Amor</h3><p>La complicidad que hace que cada día juntos sea único.</p></div>
-            </div>
-            <div class="media-card">
-                <div class="media-container"><img src="WhatsApp Image 2026-11-27 at 8.58.35 PM (4).jpeg" alt="Boda OneState"></div>
-                <div class="media-info"><h3>Bajo el Arco</h3><p>Bajo el hermoso arco floral de nuestra ceremonia.</p></div>
-            </div>
-            <div class="media-card">
-                <div class="media-container"><img src="WhatsApp Image 2026-11-27 at 8.58.35 PM (5).jpeg" alt="Boda OneState"></div>
-                <div class="media-info"><h3>Nuestra Celebración</h3><p>Compartiendo la alegría de este gran paso en OneState.</p></div>
-            </div>
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-slate-800/80 py-10 text-center text-slate-400 text-xs sm:text-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="font-serif text-lg text-gold-300 mb-1">Romina Latina &amp; Maicol Latino</p>
+            <p>Casados el 26 de Septiembre de 2026 • OneState RP • Cartel Latinos</p>
+            <p class="mt-4 text-slate-500 text-xs">Hecho con amor para celebrar nuestros primeros 2 meses juntos ❤️</p>
         </div>
+    </footer>
 
-        <!-- Sección de Videos -->
-        <h2 class="section-title">🎥 Recuerdos en Video</h2>
-        <div class="gallery-grid">
-            <div class="media-card">
-                <div class="media-container">
-                    <video controls playsinline preload="metadata">
-                        <source src="WhatsApp Video 2026-11-27 at 8.58.35 PM.mp4" type="video/mp4">
-                        Tu navegador no soporta videos.
-                    </video>
-                </div>
-                <div class="media-info"><h3>Ceremonia en el Altar</h3><p>Fragmento especial de nuestra unión.</p></div>
+    <!-- LIGHTBOX / MODAL PARA VER FOTOS Y VIDEOS EN GRANDE -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="cerrarLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-night-900 border border-gold-500/30 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+                <h4 id="lightbox-title" class="font-serif text-base sm:text-lg font-semibold text-gold-300">Recuerdo</h4>
+                <button onclick="cerrarLightbox()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-rose-500 text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-            <div class="media-card">
-                <div class="media-container">
-                    <video controls playsinline preload="metadata">
-                        <source src="WhatsApp Video 2026-11-27 at 9.00.35 PM.mp4" type="video/mp4">
-                        Tu navegador no soporta videos.
-                    </video>
-                </div>
-                <div class="media-info"><h3>Instantes Inolvidables</h3><p>Compartiendo risas y momentos únicos.</p></div>
+            <div id="lightbox-content" class="p-4 flex items-center justify-center bg-black min-h-[300px] max-h-[75vh]">
+                <!-- Contenido dinámico (img o video) -->
             </div>
-            <div class="media-card">
-                <div class="media-container">
-                    <video controls playsinline preload="metadata">
-                        <source src="WhatsApp Video 2026-11-27 at 9.00.40 PM.mp4" type="video/mp4">
-                        Tu navegador no soporta videos.
-                    </video>
-                </div>
-                <div class="media-info"><h3>Nuestra Gran Boda</h3><p>El recuerdo en video de este día tan especial.</p></div>
+            <div class="px-5 py-3 bg-night-950 text-slate-300 text-xs sm:text-sm flex items-center justify-between">
+                <span id="lightbox-caption">26 de Septiembre de 2026 • OneState RP</span>
+                <span class="text-gold-400 font-medium">Romina &amp; Maicol</span>
             </div>
         </div>
     </div>
 
-    <footer>
-        <p>Hecho con todo el ❤️ para Romina Latina | 26 de Septiembre 2026</p>
-    </footer>
+    <!-- Notificación Toast -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl glass-card border-gold-400 text-gold-300 text-sm font-medium shadow-xl transition-all">
+    </div>
 
     <script>
-        const weddingDate = new Date("2026-09-26T00:00:00").getTime();
+        // ==========================================
+        // 1. DATOS DE LAS 6 FOTOS Y 3 VIDEOS DE GITHUB
+        // ==========================================
+        const fotosData = [
+            {
+                id: 'foto-1',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM.jpeg',
+                titulo: 'Tomados de la Mano en el Altar',
+                descripcion: 'El momento exacto en que nos miramos a los ojos frente a nuestra familia del Cartel Latinos.'
+            },
+            {
+                id: 'foto-2',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (1).jpeg',
+                titulo: 'Nuestro Primer Abrazo de Esposos',
+                descripcion: 'Sellando nuestro amor bajo el sol de OneState rodeados de quienes nos respaldan.'
+            },
+            {
+                id: 'foto-3',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (2).jpeg',
+                titulo: 'Promesas Frente al Altar',
+                descripcion: 'Uniendo nuestras vidas para siempre el 26 de septiembre de 2026.'
+            },
+            {
+                id: 'foto-4',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (3).jpeg',
+                titulo: 'Noche Mágica en el Altar',
+                descripcion: 'Bajo las estrellas junto a Yessica Latinaa y Javi Espinoza celebrando nuestra unión.'
+            },
+            {
+                id: 'foto-5',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (4).jpeg',
+                titulo: 'Miradas Cómplices',
+                descripcion: 'Incluso al caer la noche, nuestro amor seguía iluminando todo el lugar.'
+            },
+            {
+                id: 'foto-6',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (5).jpeg',
+                titulo: 'El Beso Bajo las Estrellas',
+                descripcion: 'El cierre perfecto para una boda inolvidable junto al Cartel Latinos.'
+            }
+        ];
 
-        function updateCounter() {
-            const now = new Date().getTime();
-            const difference = now - weddingDate;
+        const videosData = [
+            {
+                id: 'video-1',
+                filename: 'WhatsApp Video 2026-11-27 at 8.58.35 PM.mp4',
+                titulo: 'La Ceremonia y los Votos',
+                descripcion: 'El momento más especial en el altar rodeados de todo el Cartel Latinos.'
+            },
+            {
+                id: 'video-2',
+                filename: 'WhatsApp Video 2026-11-27 at 9.00.35 PM.mp4',
+                titulo: 'Baile de Celebración Nocturna',
+                descripcion: 'Festejando nuestra boda de noche con los mejores pasos en el altar.'
+            },
+            {
+                id: 'video-3',
+                filename: 'WhatsApp Video 2026-11-27 at 9.00.40 PM.mp4',
+                titulo: 'Salva de Honor del Cartel Latinos',
+                descripcion: 'Nuestra gente celebrando nuestra boda con disparos al cielo.'
+            }
+        ];
 
-            if (difference > 0) {
-                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+        // ==========================================
+        // 2. RENDERIZADO DIRECTO DE GALERÍA
+        // ==========================================
+        function renderizarGaleria() {
+            const photosGrid = document.getElementById('photos-grid');
+            const videosGrid = document.getElementById('videos-grid');
 
-                document.getElementById("days").innerText = days;
-                document.getElementById("hours").innerText = hours;
-                document.getElementById("minutes").innerText = minutes;
-                document.getElementById("seconds").innerText = seconds;
+            photosGrid.innerHTML = fotosData.map((foto, index) => {
+                const encodedSrc = encodeURI(foto.filename);
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                        <div class="relative aspect-video bg-night-950 overflow-hidden cursor-pointer" onclick="abrirLightbox('image', '${encodedSrc}', '${foto.titulo}', '${foto.descripcion}')">
+                            <img 
+                                id="img-${foto.id}"
+                                src="${encodedSrc}" 
+                                alt="${foto.titulo}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-night-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                                <span class="text-xs text-white font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-expand text-gold-400"></i> Ampliar foto
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-serif font-bold text-white text-base">${foto.titulo}</h4>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">#${index + 1}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">${foto.descripcion}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            videosGrid.innerHTML = videosData.map((video) => {
+                const encodedSrc = encodeURI(video.filename);
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                        <div class="relative aspect-video bg-night-950 overflow-hidden">
+                            <video 
+                                id="vid-${video.id}"
+                                src="${encodedSrc}" 
+                                controls 
+                                playsinline
+                                preload="metadata"
+                                class="w-full h-full object-cover"
+                            ></video>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-serif font-bold text-white text-base">${video.titulo}</h4>
+                                <button onclick="abrirLightbox('video', '${encodedSrc}', '${video.titulo}', '${video.descripcion}')" class="text-xs text-gold-400 hover:text-gold-300 cursor-pointer" title="Ver en pantalla completa">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">${video.descripcion}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 3. LIGHTBOX MODAL
+        // ==========================================
+        function abrirLightbox(type, src, titulo, descripcion) {
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            document.getElementById('lightbox-title').textContent = titulo;
+            document.getElementById('lightbox-caption').textContent = descripcion;
+
+            if (type === 'image') {
+                content.innerHTML = `<img src="${src}" alt="${titulo}" class="max-h-[70vh] w-auto rounded-xl object-contain">`;
+            } else {
+                content.innerHTML = `<video src="${src}" controls autoplay playsinline class="max-h-[70vh] w-full rounded-xl"></video>`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function cerrarLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            content.innerHTML = ''; // Detiene reproducción de video si había uno
+            modal.classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. CONTADOR EN TIEMPO REAL (26 SEP 2026)
+        // ==========================================
+        function actualizarContador() {
+            const weddingDate = new Date('2026-09-26T00:00:00');
+            const now = new Date();
+
+            let diff = now - weddingDate;
+            if (diff < 0) {
+                diff = 62 * 24 * 60 * 60 * 1000;
+            }
+
+            let months = (now.getFullYear() - weddingDate.getFullYear()) * 12 + (now.getMonth() - weddingDate.getMonth());
+            if (now.getDate() < weddingDate.getDate()) {
+                months--;
+            }
+            if (months < 2) months = 2;
+
+            const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('months-count').textContent = months;
+            document.getElementById('days-count').textContent = totalDays;
+            document.getElementById('hours-count').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes-count').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds-count').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // ==========================================
+        // 5. EFECTOS VISUALES (CORAZONES Y CONFETI)
+        // ==========================================
+        function crearParticulaFlotante() {
+            const container = document.getElementById('particles-container');
+            const particle = document.createElement('div');
+            particle.className = 'floating-particle';
+            
+            const symbols = ['❤️', '✨', '💍', '🥂', '💛'];
+            particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = (Math.random() * 14 + 12) + 'px';
+            const duration = Math.random() * 6 + 7;
+            particle.style.animationDuration = duration + 's';
+            
+            container.appendChild(particle);
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+
+        function lanzarCelebracion() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#D4AF37', '#F5E0A3', '#F472B6', '#FFFFFF']
+                });
+            }
+            for (let i = 0; i < 8; i++) {
+                setTimeout(crearParticulaFlotante, i * 150);
             }
         }
 
-        setInterval(updateCounter, 1000);
-        updateCounter();
+        // ==========================================
+        // 6. UTILIDADES (COPIAR DEDICATORIA Y TOAST)
+        // ==========================================
+        function copiarDedicatoria() {
+            const texto = `¡Felices 2 Meses de Casados, Romina Latina! 💍❤️\n\nHoy se cumplen dos meses desde aquel inolvidable 26 de septiembre en que nos paramos frente al altar en OneState rodeados de toda nuestra familia y amigos del Cartel Latinos. Gracias por ser mi compañera incondicional y mi cómplice en cada paso. Por estos primeros dos meses y toda una vida juntos, mi reina.\n\nCon todo mi amor, Maicol Latino.`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = texto;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            mostrarToast('¡Dedicatoria copiada lista para enviar!');
+        }
+
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = mensaje;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // Inicialización al cargar
+        window.onload = function() {
+            renderizarGaleria();
+            actualizarContador();
+            setInterval(actualizarContador, 1000);
+            setInterval(crearParticulaFlotante, 1400);
+            setTimeout(lanzarCelebracion, 800);
+        };
     </script>
 </body>
 </html>
