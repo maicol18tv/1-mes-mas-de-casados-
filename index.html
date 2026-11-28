@@ -6,13 +6,10 @@
     <title>Romina Latina & Maicol Latino | 2 Meses de Casados</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display para elegancia romántica y Plus Jakarta Sans para legibilidad -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Canvas Confetti para celebración -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
@@ -24,22 +21,9 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        night: {
-                            950: '#070B14',
-                            900: '#0D1323',
-                            800: '#161F36',
-                        },
-                        gold: {
-                            300: '#F5E0A3',
-                            400: '#E5C158',
-                            500: '#D4AF37',
-                            600: '#AA8822',
-                        },
-                        rose: {
-                            300: '#F9A8D4',
-                            400: '#F472B6',
-                            500: '#EC4899',
-                        }
+                        night: { 950: '#070B14', 900: '#0D1323', 800: '#161F36' },
+                        gold: { 300: '#F5E0A3', 400: '#E5C158', 500: '#D4AF37', 600: '#AA8822' },
+                        rose: { 300: '#F9A8D4', 400: '#F472B6', 500: '#EC4899' }
                     }
                 }
             }
@@ -47,13 +31,7 @@
     </script>
 
     <style>
-        body {
-            background-color: #070B14;
-            color: #F8FAFC;
-            overflow-x: hidden;
-        }
-
-        /* Fondo con brillo sutil */
+        body { background-color: #070B14; color: #F8FAFC; overflow-x: hidden; }
         .bg-romantic-glow {
             background: 
                 radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
@@ -61,8 +39,6 @@
                 radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
                 #070B14;
         }
-
-        /* Tarjetas efecto cristal */
         .glass-card {
             background: rgba(22, 31, 54, 0.55);
             backdrop-filter: blur(12px);
@@ -70,57 +46,29 @@
             border: 1px solid rgba(212, 175, 55, 0.22);
             box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
         }
-
-        /* Texto degradado dorado */
         .text-gold-gradient {
             background: linear-gradient(135deg, #F5E0A3 0%, #D4AF37 50%, #F472B6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        /* Animación de corazones/pétalos flotantes */
         .floating-particle {
-            position: fixed;
-            bottom: -30px;
-            pointer-events: none;
-            z-index: 1;
-            animation: floatUp linear forwards;
-            opacity: 0;
+            position: fixed; bottom: -30px; pointer-events: none; z-index: 1;
+            animation: floatUp linear forwards; opacity: 0;
         }
-
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.65;
-            }
-            85% {
-                opacity: 0.45;
-            }
-            100% {
-                transform: translateY(-110vh) rotate(360deg) scale(1.1);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.65; }
+            85% { opacity: 0.45; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
         }
-
-        /* Latido suave */
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-        .animate-heart {
-            animation: pulseHeart 2s infinite ease-in-out;
-        }
+        @keyframes pulseHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .animate-heart { animation: pulseHeart 2s infinite ease-in-out; }
     </style>
 </head>
 <body class="bg-romantic-glow font-sans antialiased selection:bg-gold-500 selection:text-night-950">
 
-    <!-- Contenedor de partículas flotantes -->
     <div id="particles-container" aria-hidden="true"></div>
 
-    <!-- Barra de navegación superior -->
     <nav class="sticky top-0 z-40 glass-card border-b border-gold-500/20 border-t-0 border-x-0 rounded-none">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -137,7 +85,6 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION / ENCABEZADO PRINCIPAL -->
     <header class="relative z-10 max-w-5xl mx-auto px-4 pt-12 pb-16 sm:pt-20 sm:pb-24 text-center">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium mb-6 shadow-lg">
             <i class="fa-solid fa-rings-wedding text-gold-400"></i>
@@ -158,7 +105,6 @@
             Dos meses desde que dimos el <span class="text-gold-300 font-medium">"Sí, acepto"</span> frente al altar en OneState, rodeados de nuestra gente del <span class="text-rose-300 font-medium">Cartel Latinos</span>, celebrando entre bailes, disparos al cielo y promesas eternas.
         </p>
 
-        <!-- Botón de Celebración Interactiva -->
         <div class="flex flex-wrap items-center justify-center gap-4">
             <button onclick="lanzarCelebracion()" class="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-rose-400 text-night-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
                 <i class="fa-solid fa-champagne-glasses text-lg group-hover:rotate-12 transition-transform"></i>
@@ -171,7 +117,6 @@
         </div>
     </header>
 
-    <!-- CONTADOR EN TIEMPO REAL -->
     <section id="contador" class="relative z-10 max-w-5xl mx-auto px-4 mb-20">
         <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
             <div class="flex items-center justify-center gap-2 text-rose-400 text-xs sm:text-sm uppercase tracking-widest font-semibold mb-2">
@@ -186,7 +131,6 @@
                 Contando cada segundo desde el <strong class="text-gold-300">26 de Septiembre de 2026</strong> (¡2 Meses Oficiales!)
             </p>
 
-            <!-- Grid del contador -->
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 max-w-4xl mx-auto">
                 <div class="bg-night-900/80 border border-rose-400/30 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
                     <span id="months-count" class="font-serif text-3xl sm:text-4xl font-bold text-rose-400">2</span>
@@ -212,10 +156,8 @@
         </div>
     </section>
 
-    <!-- CARTA / DEDICATORIA ROMÁNTICA -->
     <section id="carta" class="relative z-10 max-w-4xl mx-auto px-4 mb-24">
         <div class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
-            <!-- Decoración esquinas -->
             <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-bl-full pointer-events-none"></div>
             <div class="absolute bottom-0 left-0 w-32 h-32 bg-rose-500/10 rounded-tr-full pointer-events-none"></div>
 
@@ -257,7 +199,6 @@
         </div>
     </section>
 
-    <!-- GALERÍA MULTIMEDIA CON TEXTOS PERSONALIZADOS A LAS FOTOS Y VIDEOS -->
     <section id="galeria" class="relative z-10 max-w-6xl mx-auto px-4 mb-24">
         <div class="text-center mb-12">
             <span class="text-gold-400 text-xs uppercase tracking-widest font-semibold">Álbum de Nuestra Boda</span>
@@ -269,30 +210,23 @@
             </p>
         </div>
 
-        <!-- SECCIÓN DE FOTOS (6 Tarjetas) -->
         <div class="mb-14">
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-300 mb-5 flex items-center gap-2">
                 <i class="fa-solid fa-camera-retro text-rose-400"></i>
                 <span>Fotografías de la Ceremonia (6)</span>
             </h3>
-            <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Se generan automáticamente con textos basados en tus imágenes reales -->
-            </div>
+            <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
 
-        <!-- SECCIÓN DE VIDEOS (3 Tarjetas) -->
         <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-300 mb-5 flex items-center gap-2">
                 <i class="fa-solid fa-film text-rose-400"></i>
                 <span>Videos del Gran Día (3)</span>
             </h3>
-            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Se generan automáticamente -->
-            </div>
+            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="relative z-10 border-t border-slate-800/80 py-10 text-center text-slate-400 text-xs sm:text-sm">
         <div class="max-w-4xl mx-auto px-4">
             <p class="font-serif text-lg text-gold-300 mb-1">Romina Latina &amp; Maicol Latino</p>
@@ -301,7 +235,6 @@
         </div>
     </footer>
 
-    <!-- LIGHTBOX / MODAL PARA VER FOTOS Y VIDEOS EN GRANDE -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="cerrarLightbox(event)">
         <div class="relative max-w-4xl w-full bg-night-900 border border-gold-500/30 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
@@ -310,9 +243,7 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="lightbox-content" class="p-4 flex items-center justify-center bg-black min-h-[300px] max-h-[75vh]">
-                <!-- Contenido dinámico -->
-            </div>
+            <div id="lightbox-content" class="p-4 flex items-center justify-center bg-black min-h-[300px] max-h-[75vh]"></div>
             <div class="px-5 py-3 bg-night-950 text-slate-300 text-xs sm:text-sm flex items-center justify-between">
                 <span id="lightbox-caption">26 de Septiembre de 2026 • OneState RP</span>
                 <span class="text-gold-400 font-medium">Romina &amp; Maicol</span>
@@ -320,138 +251,102 @@
         </div>
     </div>
 
-    <!-- Notificación Toast -->
-    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl glass-card border-gold-400 text-gold-300 text-sm font-medium shadow-xl transition-all">
-    </div>
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl glass-card border-gold-400 text-gold-300 text-sm font-medium shadow-xl transition-all"></div>
 
     <script>
-        // ==========================================
-        // 1. DATOS Y TEXTOS PERSONALIZADOS SEGÚN TUS FOTOS Y VIDEOS
-        // ==========================================
         const fotosData = [
             {
-                id: 'foto-1',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (1).jpeg',
-                titulo: 'Acompañados por el Cartel Latinos',
-                descripcion: 'Yessica Latinaa, Maicol Latino, Romina Latina y Javi Espinoza posando juntos frente al altar decorado.'
-            },
-            {
-                id: 'foto-2',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (2).jpeg',
-                titulo: 'Nuestro Primer Beso de Esposos',
-                descripcion: 'El tierno beso en el altar mientras Yessica y Javi nos acompañan como testigos de nuestra unión.'
-            },
-            {
-                id: 'foto-3',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (3).jpeg',
-                titulo: 'Frente a Frente en el Altar',
-                descripcion: 'Mirándonos a los ojos bajo el arco floral, listos para sellar nuestro compromiso para siempre.'
-            },
-            {
-                id: 'foto-4',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (4).jpeg',
-                titulo: 'Tomados de la Mano',
-                descripcion: 'Un momento íntimo y especial rodeados por todos nuestros amigos y compañeros de la ciudad.'
-            },
-            {
-                id: 'foto-5',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (5).jpeg',
-                titulo: 'Celebrando Nuestra Boda',
-                descripcion: 'La vista completa de la ceremonia desde las escalinatas, con el ambiente nocturno de OneState.'
-            },
-            {
-                id: 'foto-6',
-                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM.jpeg',
+                filename: 'foto1.jpeg',
                 titulo: 'Nuestra Invitación Oficial',
                 descripcion: 'El póster y recuerdo conmemorativo de nuestra boda celebrada el 26 de septiembre de 2026.'
+            },
+            {
+                filename: 'foto2.jpeg',
+                titulo: 'Acompañados por el Cartel Latinos',
+                descripcion: 'Yessica Latinaa, Maicol Latino, Romina Latina y Javi Espinoza posando juntos frente al altar.'
+            },
+            {
+                filename: 'foto3.jpeg',
+                titulo: 'Sello de Amor Eterno',
+                descripcion: 'El momento en que sellamos nuestra unión frente al altar rodeados de nuestros testigos.'
+            },
+            {
+                filename: 'foto4.jpeg',
+                titulo: 'Frente a Frente en el Altar',
+                descripcion: 'Mirándonos a los ojos bajo el arco floral, listos para unir nuestros caminos para siempre.'
+            },
+            {
+                filename: 'foto5.jpeg',
+                titulo: 'Tomados de la Mano',
+                descripcion: 'Un momento especial e íntimo rodeados por todos nuestros amigos y compañeros de la ciudad.'
+            },
+            {
+                filename: 'foto6.jpeg',
+                titulo: 'Celebrando Nuestra Boda',
+                descripcion: 'La vista completa de la ceremonia desde las escalinatas en el ambiente nocturno de OneState.'
             }
         ];
 
         const videosData = [
             {
-                id: 'video-1',
-                filename: 'video_1.mp4',
+                filename: 'video1.mp4',
                 titulo: 'La Ceremonia y los Votos en Vivo',
                 descripcion: 'El video completo de nuestro paso por el altar con la familia del Cartel Latinos.'
             },
             {
-                id: 'video-2',
-                filename: 'video_2.mp4',
+                filename: 'video2.mp4',
                 titulo: 'Momentos Especiales de la Boda',
                 descripcion: 'Instantes únicos capturados en video durante la celebración de nuestra unión.'
             },
             {
-                id: 'video-3',
-                filename: 'video_3.mp4',
+                filename: 'video3.mp4',
                 titulo: 'Festejo y Recuerdos en la Ciudad',
                 descripcion: 'La alegría de compartir este día tan importante con quienes más apreciamos en OneState.'
             }
         ];
 
-        // ==========================================
-        // 2. RENDERIZADO DE GALERÍA
-        // ==========================================
         function renderizarGaleria() {
             const photosGrid = document.getElementById('photos-grid');
             const videosGrid = document.getElementById('videos-grid');
 
-            photosGrid.innerHTML = fotosData.map((foto, index) => {
-                const encodedSrc = encodeURI(foto.filename);
-                return `
-                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-                        <div class="relative aspect-video bg-night-950 overflow-hidden cursor-pointer" onclick="abrirLightbox('image', '${encodedSrc}', '${foto.titulo}', '${foto.descripcion}')">
-                            <img 
-                                src="${encodedSrc}" 
-                                alt="${foto.titulo}" 
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-night-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                                <span class="text-xs text-white font-medium flex items-center gap-1.5">
-                                    <i class="fa-solid fa-expand text-gold-400"></i> Ampliar foto
-                                </span>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <h4 class="font-serif font-bold text-white text-base">${foto.titulo}</h4>
-                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">#${index + 1}</span>
-                            </div>
-                            <p class="text-xs text-slate-400 leading-relaxed">${foto.descripcion}</p>
+            photosGrid.innerHTML = fotosData.map((foto, index) => `
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div class="relative aspect-video bg-night-950 overflow-hidden cursor-pointer" onclick="abrirLightbox('image', '${foto.filename}', '${foto.titulo}', '${foto.descripcion}')">
+                        <img src="${foto.filename}" alt="${foto.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-night-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                            <span class="text-xs text-white font-medium flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand text-gold-400"></i> Ampliar foto
+                            </span>
                         </div>
                     </div>
-                `;
-            }).join('');
+                    <div class="p-4">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h4 class="font-serif font-bold text-white text-base">${foto.titulo}</h4>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">#${index + 1}</span>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">${foto.descripcion}</p>
+                    </div>
+                </div>
+            `).join('');
 
-            videosGrid.innerHTML = videosData.map((video) => {
-                const encodedSrc = encodeURI(video.filename);
-                return `
-                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-                        <div class="relative aspect-video bg-night-950 overflow-hidden">
-                            <video 
-                                src="${encodedSrc}" 
-                                controls 
-                                playsinline
-                                preload="metadata"
-                                class="w-full h-full object-cover"
-                            ></video>
-                        </div>
-                        <div class="p-4">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <h4 class="font-serif font-bold text-white text-base">${video.titulo}</h4>
-                                <button onclick="abrirLightbox('video', '${encodedSrc}', '${video.titulo}', '${video.descripcion}')" class="text-xs text-gold-400 hover:text-gold-300 cursor-pointer" title="Ver en pantalla completa">
-                                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-                                </button>
-                            </div>
-                            <p class="text-xs text-slate-400 leading-relaxed">${video.descripcion}</p>
-                        </div>
+            videosGrid.innerHTML = videosData.map((video, index) => `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div class="relative aspect-video bg-night-950 overflow-hidden">
+                        <video src="${video.filename}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
                     </div>
-                `;
-            }).join('');
+                    <div class="p-4">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h4 class="font-serif font-bold text-white text-base">${video.titulo}</h4>
+                            <button onclick="abrirLightbox('video', '${video.filename}', '${video.titulo}', '${video.descripcion}')" class="text-xs text-gold-400 hover:text-gold-300 cursor-pointer" title="Ver en pantalla completa">
+                                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">${video.descripcion}</p>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // ==========================================
-        // 3. LIGHTBOX MODAL
-        // ==========================================
         function abrirLightbox(type, src, titulo, descripcion) {
             const modal = document.getElementById('lightbox-modal');
             const content = document.getElementById('lightbox-content');
@@ -463,33 +358,22 @@
             } else {
                 content.innerHTML = `<video src="${src}" controls autoplay playsinline class="max-h-[70vh] w-full rounded-xl"></video>`;
             }
-
             modal.classList.remove('hidden');
         }
 
         function cerrarLightbox() {
-            const modal = document.getElementById('lightbox-modal');
-            const content = document.getElementById('lightbox-content');
-            content.innerHTML = '';
-            modal.classList.add('hidden');
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-content').innerHTML = '';
         }
 
-        // ==========================================
-        // 4. CONTADOR EN TIEMPO REAL (26 SEP 2026)
-        // ==========================================
         function actualizarContador() {
             const weddingDate = new Date('2026-09-26T00:00:00');
             const now = new Date();
-
             let diff = now - weddingDate;
-            if (diff < 0) {
-                diff = 62 * 24 * 60 * 60 * 1000;
-            }
+            if (diff < 0) diff = 62 * 24 * 60 * 60 * 1000;
 
             let months = (now.getFullYear() - weddingDate.getFullYear()) * 12 + (now.getMonth() - weddingDate.getMonth());
-            if (now.getDate() < weddingDate.getDate()) {
-                months--;
-            }
+            if (now.getDate() < weddingDate.getDate()) months--;
             if (months < 2) months = 2;
 
             const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -504,55 +388,35 @@
             document.getElementById('seconds-count').textContent = String(seconds).padStart(2, '0');
         }
 
-        // ==========================================
-        // 5. EFECTOS VISUALES (CORAZONES Y CONFETI)
-        // ==========================================
         function crearParticulaFlotante() {
             const container = document.getElementById('particles-container');
             const particle = document.createElement('div');
             particle.className = 'floating-particle';
-            
             const symbols = ['❤️', '✨', '💍', '🥂', '💛'];
             particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-            
             particle.style.left = Math.random() * 100 + 'vw';
             particle.style.fontSize = (Math.random() * 14 + 12) + 'px';
             const duration = Math.random() * 6 + 7;
             particle.style.animationDuration = duration + 's';
-            
             container.appendChild(particle);
-            setTimeout(() => {
-                particle.remove();
-            }, duration * 1000);
+            setTimeout(() => particle.remove(), duration * 1000);
         }
 
         function lanzarCelebracion() {
             if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 90,
-                    spread: 75,
-                    origin: { y: 0.6 },
-                    colors: ['#D4AF37', '#F5E0A3', '#F472B6', '#FFFFFF']
-                });
+                confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ['#D4AF37', '#F5E0A3', '#F472B6', '#FFFFFF'] });
             }
-            for (let i = 0; i < 8; i++) {
-                setTimeout(crearParticulaFlotante, i * 150);
-            }
+            for (let i = 0; i < 8; i++) setTimeout(crearParticulaFlotante, i * 150);
         }
 
-        // ==========================================
-        // 6. UTILIDADES (COPIAR DEDICATORIA Y TOAST)
-        // ==========================================
         function copiarDedicatoria() {
             const texto = `¡Felices 2 Meses de Casados, Romina Latina! 💍❤️\n\nHoy se cumplen dos meses desde aquel inolvidable 26 de septiembre en que nos paramos frente al altar en OneState rodeados de toda nuestra familia y amigos del Cartel Latinos. Gracias por ser mi compañera incondicional y mi cómplice en cada paso. Por estos primeros dos meses y toda una vida juntos, mi reina.\n\nCon todo mi amor, Maicol Latino.`;
-            
             const tempInput = document.createElement('textarea');
             tempInput.value = texto;
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-
             mostrarToast('¡Dedicatoria copiada lista para enviar!');
         }
 
@@ -560,12 +424,9 @@
             const toast = document.getElementById('toast-msg');
             toast.textContent = mensaje;
             toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3200);
+            setTimeout(() => toast.classList.add('hidden'), 3200);
         }
 
-        // Inicialización al cargar
         window.onload = function() {
             renderizarGaleria();
             actualizarContador();
