@@ -256,50 +256,50 @@
     <script>
         const fotosData = [
             {
-                filename: 'foto1.jpeg',
-                titulo: 'Nuestra Invitación Oficial',
-                descripcion: 'El póster y recuerdo conmemorativo de nuestra boda celebrada el 26 de septiembre de 2026.'
-            },
-            {
-                filename: 'foto2.jpeg',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (1).jpeg',
                 titulo: 'Acompañados por el Cartel Latinos',
                 descripcion: 'Yessica Latinaa, Maicol Latino, Romina Latina y Javi Espinoza posando juntos frente al altar.'
             },
             {
-                filename: 'foto3.jpeg',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (2).jpeg',
                 titulo: 'Sello de Amor Eterno',
                 descripcion: 'El momento en que sellamos nuestra unión frente al altar rodeados de nuestros testigos.'
             },
             {
-                filename: 'foto4.jpeg',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (3).jpeg',
                 titulo: 'Frente a Frente en el Altar',
                 descripcion: 'Mirándonos a los ojos bajo el arco floral, listos para unir nuestros caminos para siempre.'
             },
             {
-                filename: 'foto5.jpeg',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (4).jpeg',
                 titulo: 'Tomados de la Mano',
                 descripcion: 'Un momento especial e íntimo rodeados por todos nuestros amigos y compañeros de la ciudad.'
             },
             {
-                filename: 'foto6.jpeg',
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM (5).jpeg',
                 titulo: 'Celebrando Nuestra Boda',
                 descripcion: 'La vista completa de la ceremonia desde las escalinatas en el ambiente nocturno de OneState.'
+            },
+            {
+                filename: 'WhatsApp Image 2026-11-27 at 8.58.35 PM.jpeg',
+                titulo: 'Nuestra Invitación Oficial',
+                descripcion: 'El póster y recuerdo conmemorativo de nuestra boda celebrada el 26 de septiembre de 2026.'
             }
         ];
 
         const videosData = [
             {
-                filename: 'video1.mp4',
+                filename: 'WhatsApp Video 2026-11-27 at 8.58.35 PM.mp4',
                 titulo: 'La Ceremonia y los Votos en Vivo',
                 descripcion: 'El video completo de nuestro paso por el altar con la familia del Cartel Latinos.'
             },
             {
-                filename: 'video2.mp4',
+                filename: 'WhatsApp Video 2026-11-27 at 9.00.35 PM.mp4',
                 titulo: 'Momentos Especiales de la Boda',
                 descripcion: 'Instantes únicos capturados en video durante la celebración de nuestra unión.'
             },
             {
-                filename: 'video3.mp4',
+                filename: 'WhatsApp Video 2026-11-27 at 9.00.40 PM.mp4',
                 titulo: 'Festejo y Recuerdos en la Ciudad',
                 descripcion: 'La alegría de compartir este día tan importante con quienes más apreciamos en OneState.'
             }
@@ -309,42 +309,48 @@
             const photosGrid = document.getElementById('photos-grid');
             const videosGrid = document.getElementById('videos-grid');
 
-            photosGrid.innerHTML = fotosData.map((foto, index) => `
-                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-                    <div class="relative aspect-video bg-night-950 overflow-hidden cursor-pointer" onclick="abrirLightbox('image', '${foto.filename}', '${foto.titulo}', '${foto.descripcion}')">
-                        <img src="${foto.filename}" alt="${foto.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-night-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                            <span class="text-xs text-white font-medium flex items-center gap-1.5">
-                                <i class="fa-solid fa-expand text-gold-400"></i> Ampliar foto
-                            </span>
+            photosGrid.innerHTML = fotosData.map((foto, index) => {
+                const encodedSrc = encodeURI(foto.filename);
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                        <div class="relative aspect-video bg-night-950 overflow-hidden cursor-pointer" onclick="abrirLightbox('image', '${encodedSrc}', '${foto.titulo}', '${foto.descripcion}')">
+                            <img src="${encodedSrc}" alt="${foto.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-night-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                                <span class="text-xs text-white font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-expand text-gold-400"></i> Ampliar foto
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-serif font-bold text-white text-base">${foto.titulo}</h4>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">#${index + 1}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">${foto.descripcion}</p>
                         </div>
                     </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <h4 class="font-serif font-bold text-white text-base">${foto.titulo}</h4>
-                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-300 border border-gold-500/20">#${index + 1}</span>
-                        </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">${foto.descripcion}</p>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
-            videosGrid.innerHTML = videosData.map((video, index) => `
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-                    <div class="relative aspect-video bg-night-950 overflow-hidden">
-                        <video src="${video.filename}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <h4 class="font-serif font-bold text-white text-base">${video.titulo}</h4>
-                            <button onclick="abrirLightbox('video', '${video.filename}', '${video.titulo}', '${video.descripcion}')" class="text-xs text-gold-400 hover:text-gold-300 cursor-pointer" title="Ver en pantalla completa">
-                                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-                            </button>
+            videosGrid.innerHTML = videosData.map((video, index) => {
+                const encodedSrc = encodeURI(video.filename);
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                        <div class="relative aspect-video bg-night-950 overflow-hidden">
+                            <video src="${encodedSrc}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
                         </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">${video.descripcion}</p>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-serif font-bold text-white text-base">${video.titulo}</h4>
+                                <button onclick="abrirLightbox('video', '${encodedSrc}', '${video.titulo}', '${video.descripcion}')" class="text-xs text-gold-400 hover:text-gold-300 cursor-pointer" title="Ver en pantalla completa">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">${video.descripcion}</p>
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function abrirLightbox(type, src, titulo, descripcion) {
